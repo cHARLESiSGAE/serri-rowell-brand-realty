@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brand Realty Team · North San Diego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#4A7660;
+  --sage-light:#6A9A80;
+  --sage-pale:#E8F0EC;
+  --sage-deep:#2E5040;
+  --rust:#C4613A;
+  --rust-light:#E07A52;
+  --rust-pale:#F5E8E0;
+  --ivory:#FAFAF6;
+  --warm-white:#F5F2EC;
+  --bark:#3A3228;
+  --bark2:#5A5248;
+  --stone:#8A8278;
+  --stone2:#C0BAB0;
+  --white:#FFFFFF;
+  --font-serif:'Fraunces',serif;
+  --font-sans:'Outfit',sans-serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--bark);font-family:var(--font-sans);font-weight:300;overflow-x:hidden}
+
+/* CURSOR */
+.cur{position:fixed;width:8px;height:8px;background:var(--rust);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s}
+.cur-ring{position:fixed;width:32px;height:32px;border:1.5px solid var(--sage);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s var(--ease);opacity:.5}
+@media (hover:none), (pointer:coarse){.cur,.cur-ring{display:none!important}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:28px 72px;display:flex;justify-content:space-between;align-items:center;transition:all .4s var(--ease)}
+nav.s{padding:16px 72px;background:rgba(250,250,246,.96);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(58,50,40,.06)}
+.nl{display:flex;flex-direction:column;line-height:1.2}
+.nl-name{font-family:var(--font-serif);font-size:17px;font-weight:400;color:var(--white);transition:color .4s}
+nav.s .nl-name{color:var(--bark)}
+.nl-sub{font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:1px;transition:color .4s}
+nav.s .nl-sub{color:var(--sage)}
+.nlinks{display:flex;gap:40px;list-style:none}
+.nlinks a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none;font-weight:400;transition:color .3s}
+nav.s .nlinks a{color:var(--stone)}
+.nlinks a:hover{color:var(--white)}
+nav.s .nlinks a:hover{color:var(--bark)}
+.nbtn{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:var(--rust);padding:12px 26px;text-decoration:none;border-radius:2px;transition:all .3s;font-weight:500}
+.nbtn:hover{background:var(--rust-light);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--sage-deep);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 72px 80px}
+
+/* organic blob backgrounds */
+.blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px)}
+.blob1{width:700px;height:700px;background:rgba(74,118,96,.3);top:-200px;right:-100px;animation:blobFloat 18s ease-in-out infinite}
+.blob2{width:500px;height:500px;background:rgba(196,97,58,.12);bottom:-100px;left:-150px;animation:blobFloat 12s ease-in-out infinite reverse}
+.blob3{width:400px;height:400px;background:rgba(74,118,96,.2);top:30%;left:30%;animation:blobFloat 15s ease-in-out infinite 3s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-15px) scale(1.05)}66%{transform:translate(-10px,20px) scale(.96)}}
+
+/* texture grain */
+.hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
+
+/* Forbes badge */
+.hero-pr{position:absolute;top:140px;right:72px;display:flex;flex-direction:column;gap:8px;z-index:3;animation:sRight .9s .4s var(--ease) both}
+.pr-badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:16px 20px;display:flex;align-items:center;gap:12px;min-width:200px;transition:background .3s}
+.pr-badge:hover{background:rgba(255,255,255,.12)}
+.pr-icon{font-size:20px;flex-shrink:0}
+.pr-text{font-size:11px;font-weight:400;color:rgba(255,255,255,.6);line-height:1.4}
+.pr-text strong{display:block;font-weight:500;color:rgba(255,255,255,.9);font-size:12px}
+
+.hero-content{position:relative;z-index:2;max-width:62%}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:30px;animation:sUp .9s .15s var(--ease) both}
+.hey-line{width:36px;height:2px;background:var(--rust)}
+.hey-txt{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rust-light)}
+.hero-h{font-family:var(--font-serif);font-weight:300;line-height:.95;color:var(--white);margin-bottom:32px}
+.hero-h .l1{font-size:clamp(52px,7.5vw,112px);display:block;animation:sUp .9s .3s var(--ease) both}
+.hero-h .l2{font-size:clamp(52px,7.5vw,112px);display:block;font-style:italic;color:rgba(255,255,255,.45);animation:sUp .9s .45s var(--ease) both;padding-left:clamp(24px,4vw,80px)}
+.hero-h .l3{font-size:clamp(52px,7.5vw,112px);display:block;animation:sUp .9s .6s var(--ease) both}
+.hero-sub{font-size:15px;line-height:1.9;color:rgba(255,255,255,.45);max-width:480px;margin-bottom:48px;animation:sUp .9s .78s var(--ease) both}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:sUp .9s .92s var(--ease) both}
+.btn-pri{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:var(--rust);padding:15px 32px;text-decoration:none;border-radius:2px;font-weight:500;transition:all .3s}
+.btn-pri:hover{background:var(--rust-light)}
+.btn-sec{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.2);padding:15px 32px;text-decoration:none;border-radius:2px;font-weight:400;transition:all .3s}
+.btn-sec:hover{color:var(--white);border-color:rgba(255,255,255,.5)}
+
+/* team preview overlapping strip at bottom */
+.hero-team{position:absolute;bottom:0;right:0;left:0;z-index:3;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 72px;gap:0}
+.tm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-bottom:none;padding:18px 22px;margin-left:2px;min-width:140px;cursor:pointer;transition:background .3s;transform:translateY(0);animation:sUp 1s var(--ease) both}
+.tm-card:nth-child(1){animation-delay:.6s}.tm-card:nth-child(2){animation-delay:.72s}.tm-card:nth-child(3){animation-delay:.84s}.tm-card:nth-child(4){animation-delay:.96s}
+.tm-card:hover{background:rgba(255,255,255,.12)}
+.tm-avatar{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:18px;font-weight:400;color:rgba(255,255,255,.7);margin-bottom:10px}
+.tm-name{font-size:12px;font-weight:500;color:var(--white);margin-bottom:2px}
+.tm-role{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+@keyframes sUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sRight{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-l.on{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-r.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.38s}.d4{transition-delay:.52s}
+
+/* SECTION SHARED */
+.sey{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sey-l{width:28px;height:2px;background:var(--rust);flex-shrink:0}
+.sey-t{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--rust)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(34px,4vw,58px);font-weight:300;line-height:1.1;color:var(--bark);margin-bottom:22px}
+.sec-title em{font-style:italic;color:var(--sage)}
+.body-t{font-size:15px;line-height:1.95;color:var(--stone);font-weight:300}
+
+/* ABOUT / STORY */
+.about{padding:140px 72px;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;background:var(--ivory)}
+.about-visual{position:relative}
+.about-img{aspect-ratio:4/5;background:linear-gradient(160deg,var(--sage-light) 0%,var(--sage-deep) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-img-letter{font-family:var(--font-serif);font-size:220px;font-weight:300;font-style:italic;color:rgba(255,255,255,.1);line-height:1}
+.about-img::before{content:'';position:absolute;top:18px;left:18px;width:36px;height:36px;border-top:2px solid rgba(255,255,255,.3);border-left:2px solid rgba(255,255,255,.3)}
+.about-img::after{content:'';position:absolute;bottom:18px;right:18px;width:36px;height:36px;border-bottom:2px solid rgba(255,255,255,.3);border-right:2px solid rgba(255,255,255,.3)}
+.about-badge{position:absolute;bottom:-26px;right:-26px;background:var(--rust);padding:26px 22px;text-align:center}
+.ab-n{font-family:var(--font-serif);font-size:42px;font-weight:300;color:var(--white);line-height:1}
+.ab-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+/* press strip */
+.press-strip{display:flex;gap:0;margin-top:44px;border:1px solid rgba(58,50,40,.1)}
+.press-item{flex:1;padding:16px 14px;text-align:center;border-right:1px solid rgba(58,50,40,.1);display:flex;flex-direction:column;gap:4px}
+.press-item:last-child{border-right:none}
+.press-logo{font-family:var(--font-serif);font-size:13px;font-weight:600;color:var(--bark);letter-spacing:1px}
+.press-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--stone)}
+.creds{margin-top:36px;border-top:1px solid rgba(58,50,40,.08)}
+.cred{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid rgba(58,50,40,.08)}
+.cred-icon{width:34px;height:34px;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.cred-txt{font-size:13px;color:var(--bark)}
+
+/* STATS */
+.stats{background:var(--bark);padding:80px 72px;display:grid;grid-template-columns:repeat(4,1fr);position:relative;overflow:hidden}
+.stats::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 120% at 50% -20%,rgba(74,118,96,.2) 0%,transparent 60%);pointer-events:none}
+.si{text-align:center;padding:0 40px;border-right:1px solid rgba(255,255,255,.06);position:relative;z-index:1}
+.si:last-child{border-right:none}
+.si-n{font-family:var(--font-serif);font-size:clamp(46px,5vw,70px);font-weight:300;color:var(--white);display:block;line-height:1;margin-bottom:10px}
+.si-n sup{font-size:.42em;color:var(--rust-light);vertical-align:super}
+.si-l{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.28)}
+
+/* TEAM SECTION */
+.team{padding:140px 72px;background:var(--warm-white)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:72px}
+.team-card{background:var(--white);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease);cursor:pointer}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(58,50,40,.1)}
+.tc-img{height:280px;position:relative;overflow:hidden}
+.tc-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .7s var(--ease)}
+.team-card:hover .tc-img-bg{transform:scale(1.04)}
+.tcbg1{background:linear-gradient(180deg,var(--sage-light) 0%,var(--sage-deep) 100%)}
+.tcbg2{background:linear-gradient(180deg,#8A9890 0%,#3A4840 100%)}
+.tcbg3{background:linear-gradient(180deg,#A8987E 0%,#5A4828 100%)}
+.tc-initial{font-family:var(--font-serif);font-size:100px;font-weight:300;font-style:italic;color:rgba(255,255,255,.2);line-height:1}
+.tc-body{padding:24px 26px 28px}
+.tc-name{font-family:var(--font-serif);font-size:22px;font-weight:300;color:var(--bark);margin-bottom:3px}
+.tc-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.tc-bio{font-size:13px;line-height:1.75;color:var(--stone);font-weight:300}
+/* featured team card */
+.team-card.lead{grid-column:span 1;background:var(--sage-deep);color:var(--white)}
+.team-card.lead .tc-name{color:var(--white)}
+.team-card.lead .tc-role{color:var(--rust-light)}
+.team-card.lead .tc-bio{color:rgba(255,255,255,.55)}
+
+/* LISTINGS */
+.listings{padding:140px 72px;background:var(--ivory)}
+.listings-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+.view-all{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--sage);text-decoration:none;display:flex;align-items:center;gap:10px;transition:gap .3s}
+.view-all:hover{gap:16px}
+.view-all::after{content:'→';font-size:13px}
+.listings-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.lc{background:var(--white);overflow:hidden;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.lc:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(58,50,40,.09)}
+.lc-img{height:240px;overflow:hidden;position:relative}
+.lc-img-in{width:100%;height:100%;transition:transform .7s var(--ease)}
+.lc:hover .lc-img-in{transform:scale(1.04)}
+.lg1{background:linear-gradient(160deg,#7A9888 0%,#2E5040 100%)}
+.lg2{background:linear-gradient(160deg,#A8887A 0%,#5A3820 100%)}
+.lg3{background:linear-gradient(160deg,#8898A0 0%,#283848 100%)}
+.lc-badge{position:absolute;top:16px;left:16px;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:7px 14px;border-radius:2px}
+.b-act{background:var(--sage);color:var(--white)}
+.b-pnd{background:var(--bark);color:var(--white)}
+.b-sld{background:rgba(255,255,255,.9);color:var(--bark)}
+.lc-body{padding:22px 24px 26px}
+.lc-price{font-family:var(--font-serif);font-size:28px;font-weight:300;color:var(--bark);margin-bottom:4px}
+.lc-addr{font-size:13px;color:var(--stone);margin-bottom:16px}
+.lc-meta{display:flex;gap:20px;border-top:1px solid rgba(58,50,40,.07);padding-top:14px}
+.lm{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--stone)}
+.lm strong{display:block;font-family:var(--font-serif);font-size:17px;font-weight:300;color:var(--bark);margin-bottom:2px}
+
+/* TESTIMONIALS */
+.testi{padding:140px 72px;background:var(--sage-deep)}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:72px}
+.ttc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:44px 38px;transition:background .4s}
+.ttc:hover{background:rgba(74,118,96,.15)}
+.ttc-stars{color:var(--rust-light);font-size:12px;letter-spacing:3px;margin-bottom:24px}
+.ttc-q{font-family:var(--font-serif);font-size:18px;font-style:italic;font-weight:300;color:rgba(255,255,255,.75);line-height:1.78;margin-bottom:28px}
+.ttc-name{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ttc-loc{font-size:12px;color:rgba(255,255,255,.3);margin-top:3px}
+
+/* CONTACT */
+.contact{padding:140px 72px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;background:var(--warm-white)}
+.contact-form{background:var(--sage-deep);padding:56px 50px}
+.form-title{font-family:var(--font-serif);font-size:28px;font-weight:300;color:var(--white);margin-bottom:6px}
+.form-sub{font-size:13px;color:rgba(255,255,255,.35);margin-bottom:40px}
+.fg{margin-bottom:20px}
+.flabel{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.finput{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0;font-family:var(--font-sans);font-size:15px;font-weight:300;color:var(--white);outline:none;transition:border-color .3s}
+.finput:focus{border-bottom-color:var(--rust-light)}
+.finput::placeholder{color:rgba(255,255,255,.2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ftextarea{min-height:90px;resize:none}
+.fsub{width:100%;background:var(--rust);color:var(--white);border:none;padding:18px;font-family:var(--font-sans);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:background .3s;border-radius:2px;font-weight:500;margin-top:6px}
+.fsub:hover{background:var(--rust-light)}
+.ci{margin-top:44px}
+.ci-item{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ci-icon{width:44px;height:44px;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:background .3s;border-radius:2px}
+.ci-item:hover .ci-icon{background:var(--sage);color:var(--white) !important}
+.ci-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--stone)}
+.ci-val{font-size:14px;color:var(--bark)}
+
+/* FOOTER */
+footer{background:var(--bark);padding:44px 72px;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:var(--font-serif);font-size:17px;font-weight:300;color:var(--white)}
+.fl-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--sage-light);margin-top:2px}
+.flinks{display:flex;gap:28px}
+.flinks a{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.25);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--sage-light)}
+.fcopy{font-size:11px;color:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav id="nav">
+  <div class="nl">
+    <div class="nl-name">The Brand Realty Team</div>
+    <div class="nl-sub">North San Diego · Carlsbad · Oceanside</div>
+  </div>
+  <ul class="nlinks">
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">Our Team</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#contact" class="nbtn">Talk to Our Team</a>
+</nav>
+
+<section class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="hero-pr">
+    <div class="pr-badge"><span class="pr-icon">📰</span><div class="pr-text"><strong>Forbes Magazine</strong>Market Leader — San Diego</div></div>
+    <div class="pr-badge"><span class="pr-icon">🏆</span><div class="pr-text"><strong>Fortune Magazine</strong>Top Producing Team</div></div>
+    <div class="pr-badge"><span class="pr-icon">⭐</span><div class="pr-text"><strong>Yelp · 133+ Reviews</strong>#1 Rated Team — North San Diego</div></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hey-line"></div><span class="hey-txt">Carlsbad · Oceanside · Encinitas · Vista</span></div>
+    <h1 class="hero-h">
+      <span class="l1">North San Diego's</span>
+      <span class="l2">most trusted</span>
+      <span class="l3">real estate team.</span>
+    </h1>
+    <p class="hero-sub">Featured in Forbes and Fortune. 20 years of results. 2,500+ closed transactions. A team that knows every neighborhood in North San Diego better than anyone else.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-pri">Get a Free Home Value</a>
+      <a href="#team" class="btn-sec">Meet the Team</a>
+    </div>
+  </div>
+
+  <div class="hero-team">
+    <div class="tm-card"><div class="tm-avatar">SR</div><div class="tm-name">Serri Rowell</div><div class="tm-role">Team Leader</div></div>
+    <div class="tm-card"><div class="tm-avatar">GR</div><div class="tm-name">George Rowell</div><div class="tm-role">Broker Associate</div></div>
+    <div class="tm-card"><div class="tm-avatar">MH</div><div class="tm-name">Megan H.</div><div class="tm-role">Buyer Specialist</div></div>
+    <div class="tm-card"><div class="tm-avatar">SW</div><div class="tm-name">Sam W.</div><div class="tm-role">Listing Specialist</div></div>
+  </div>
+</section>
+
+<section class="about" style="padding-top:180px">
+  <div class="about-visual rv rv-l">
+    <div class="about-img"><span class="about-img-letter">B</span></div>
+    <div class="about-badge"><div class="ab-n">20<span style="font-size:.5em">yr</span></div><div class="ab-l">Experience</div></div>
+  </div>
+  <div class="rv d2">
+    <div class="sey"><div class="sey-l"></div><span class="sey-t">Our Story</span></div>
+    <h2 class="sec-title">20 years of <em>results</em><br>in North San Diego.</h2>
+    <p class="body-t">The Brand Realty Team (formerly Serri Home Team) has been a fixture of North San Diego County real estate since 2004. Led by Serri Rowell and brokered by Real, we've built our reputation one transaction — and one relationship — at a time.</p>
+    <p class="body-t" style="margin-top:16px">From first-time buyers in Oceanside to multi-million dollar estates in Carlsbad and Encinitas, we know every micro-market in the region. Our 2,500+ closed transactions speak for themselves.</p>
+    <div class="press-strip rv d3">
+      <div class="press-item"><div class="press-logo">Forbes</div><div class="press-label">Market Leader</div></div>
+      <div class="press-item"><div class="press-logo">Fortune</div><div class="press-label">Top Team</div></div>
+      <div class="press-item"><div class="press-logo">Yelp ★★★★★</div><div class="press-label">133+ Reviews</div></div>
+    </div>
+    <div class="creds">
+      <div class="cred"><div class="cred-icon">🏆</div><div class="cred-txt">Featured in Forbes & Fortune as SD Market Leader</div></div>
+      <div class="cred"><div class="cred-icon">🤝</div><div class="cred-txt">2,500+ Closed Transactions Since 2004</div></div>
+      <div class="cred"><div class="cred-icon">🎖️</div><div class="cred-txt">VA, FHA, Military & First-Responder Specialists</div></div>
+      <div class="cred"><div class="cred-icon">🌊</div><div class="cred-txt">Carlsbad, Oceanside, Vista, Encinitas, San Marcos</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="si rv"><span class="si-n">2,500<sup>+</sup></span><span class="si-l">Closed Transactions</span></div>
+  <div class="si rv d1"><span class="si-n">20<sup>yr</sup></span><span class="si-l">In the Market</span></div>
+  <div class="si rv d2"><span class="si-n">5<sup>★</sup></span><span class="si-l">133+ Yelp Reviews</span></div>
+  <div class="si rv d3"><span class="si-n">#1</span><span class="si-l">Rated N. San Diego</span></div>
+</section>
+
+<section class="team" id="team">
+  <div class="rv"><div class="sey"><div class="sey-l"></div><span class="sey-t">Our Team</span></div></div>
+  <h2 class="sec-title rv d1">The people who will<br><em>go to bat</em> for you.</h2>
+  <div class="team-grid">
+    <div class="team-card lead rv d2">
+      <div class="tc-img"><div class="tc-img-bg tcbg1"><span class="tc-initial">S</span></div></div>
+      <div class="tc-body">
+        <div class="tc-name">Serri Rowell</div>
+        <div class="tc-role">Team Leader & Listing Specialist</div>
+        <div class="tc-bio">20 years in North San Diego. Featured in Forbes and Fortune. Serri will stop at nothing to get the best for her clients — two purchases or a sale, she's flawless every time.</div>
+      </div>
+    </div>
+    <div class="team-card rv d3">
+      <div class="tc-img"><div class="tc-img-bg tcbg2"><span class="tc-initial">G</span></div></div>
+      <div class="tc-body">
+        <div class="tc-name">George Rowell</div>
+        <div class="tc-role">Broker Associate</div>
+        <div class="tc-bio">Deep market expertise across all of San Diego and Riverside counties. George's negotiations and market knowledge are consistently excellent.</div>
+      </div>
+    </div>
+    <div class="team-card rv d4">
+      <div class="tc-img"><div class="tc-img-bg tcbg3"><span class="tc-initial">M</span></div></div>
+      <div class="tc-body">
+        <div class="tc-name">Megan Hoogestraat</div>
+        <div class="tc-role">Buyer Specialist</div>
+        <div class="tc-bio">Incredibly knowledgeable about North San Diego County. Megan helped us buy our first home — she made every step as simple as possible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="listings">
+  <div class="listings-header rv">
+    <div>
+      <div class="sey"><div class="sey-l"></div><span class="sey-t">Active Listings</span></div>
+      <h2 class="sec-title" style="margin-bottom:0">Homes we're selling<br><em>right now.</em></h2>
+    </div>
+    <a href="#" class="view-all">All Listings</a>
+  </div>
+  <div class="listings-grid rv d2">
+    <div class="lc">
+      <div class="lc-img"><div class="lc-img-in lg1"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.35">🏡</div></div><span class="lc-badge b-act">Active</span></div>
+      <div class="lc-body">
+        <div class="lc-price">$1,175,000</div>
+        <div class="lc-addr">3814 Garfield St · Carlsbad, CA 92008</div>
+        <div class="lc-meta">
+          <div class="lm"><strong>4</strong>Beds</div>
+          <div class="lm"><strong>3</strong>Baths</div>
+          <div class="lm"><strong>2,340</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img"><div class="lc-img-in lg2"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.35">🌴</div></div><span class="lc-badge b-pnd">Pending</span></div>
+      <div class="lc-body">
+        <div class="lc-price">$865,000</div>
+        <div class="lc-addr">1220 Pier View Way · Oceanside, CA 92054</div>
+        <div class="lc-meta">
+          <div class="lm"><strong>3</strong>Beds</div>
+          <div class="lm"><strong>2</strong>Baths</div>
+          <div class="lm"><strong>1,640</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img"><div class="lc-img-in lg3"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.35">🌊</div></div><span class="lc-badge b-sld">Sold</span></div>
+      <div class="lc-body">
+        <div class="lc-price">$1,490,000</div>
+        <div class="lc-addr">624 Hymettus Ave · Encinitas, CA 92024</div>
+        <div class="lc-meta">
+          <div class="lm"><strong>4</strong>Beds</div>
+          <div class="lm"><strong>3.5</strong>Baths</div>
+          <div class="lm"><strong>2,900</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="rv"><div class="sey" style="--rust:var(--rust-light)"><div class="sey-l" style="background:var(--rust-light)"></div><span class="sey-t" style="color:var(--rust-light)">Client Stories</span></div></div>
+  <h2 class="sec-title rv d1" style="color:var(--white)">What North San Diego<br><em>homeowners</em> say.</h2>
+  <div class="testi-grid">
+    <div class="ttc rv d2">
+      <div class="ttc-stars">★★★★★</div>
+      <p class="ttc-q">"Serri is great. She will stop at nothing to get the best for her clients. I have used her for two home purchases and a sale. All transactions have been flawless."</p>
+      <div class="ttc-name">Long-term Client</div>
+      <div class="ttc-loc">Carlsbad · Repeat Client</div>
+    </div>
+    <div class="ttc rv d3">
+      <div class="ttc-stars">★★★★★</div>
+      <p class="ttc-q">"Megan was amazing to work with. Very knowledgeable about real estate in the North San Diego County area and helped us buy our first home."</p>
+      <div class="ttc-name">First-Time Buyers</div>
+      <div class="ttc-loc">Oceanside · First Home</div>
+    </div>
+    <div class="ttc rv d4">
+      <div class="ttc-stars">★★★★★</div>
+      <p class="ttc-q">"Their negotiations, market knowledge, and communication skills are excellent. We could not be happier with the team and would recommend them to anyone."</p>
+      <div class="ttc-name">Rich & Sandra M.</div>
+      <div class="ttc-loc">Vista · Sellers</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="rv-l">
+    <div class="sey"><div class="sey-l"></div><span class="sey-t">Contact Us</span></div>
+    <h2 class="sec-title">Let's find your<br><em>perfect home</em> together.</h2>
+    <p class="body-t">The Brand Realty Team knows North San Diego County better than anyone. Whether you're buying, selling, or just figuring out your next move — we're here to help.</p>
+    <div class="ci">
+      <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Call or Text</div><div class="ci-val">(760) 400-6300</div></div></div>
+      <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">serri@thebrandrealtyteam.com</div></div></div>
+      <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Office</div><div class="ci-val">6352 Corte Del Abeto, Suite I · Carlsbad, CA 92011</div></div></div>
+    </div>
+  </div>
+  <div class="contact-form rv-r d2">
+    <div class="form-title">Get Your Free<br>Home Valuation</div>
+    <div class="form-sub">Find out what your North San Diego home is worth today.</div>
+    <div class="frow">
+      <div class="fg"><label class="flabel">First Name</label><input class="finput" placeholder="First name" type="text"></div>
+      <div class="fg"><label class="flabel">Last Name</label><input class="finput" placeholder="Last name" type="text"></div>
+    </div>
+    <div class="fg"><label class="flabel">Email Address</label><input class="finput" placeholder="your@email.com" type="email"></div>
+    <div class="fg"><label class="flabel">Phone</label><input class="finput" placeholder="(760) 000-0000" type="tel"></div>
+    <div class="fg"><label class="flabel">Message</label><textarea class="finput ftextarea" placeholder="What can the Brand Realty Team help you with?"></textarea></div>
+    <button class="fsub">Send to the Team</button>
+  </div>
+</section>
+
+<footer>
+  <div><div class="fl">The Brand Realty Team</div><div class="fl-sub">Brokered by Real · North San Diego</div></div>
+  <div class="flinks">
+    <a href="#">Privacy</a>
+    <a href="#">DRE #01907600</a>
+    <a href="#">Real Brokerage</a>
+  </div>
+  <div class="fcopy">© 2025 The Brand Realty Team. All rights reserved.</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function raf(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf)})();
+document.querySelectorAll('a,button,.lc,.team-card,.pr-badge').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.width='52px';ring.style.height='52px';ring.style.opacity='.2'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='32px';ring.style.height='32px';ring.style.opacity='.5'});
+});
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>80));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
